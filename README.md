@@ -1,5 +1,58 @@
-# warsim
-Russian - Poland war simulator
+# 🛡️ WarSim - Symulator Obronny Polski 2025 v2.0
+
+**Rozbudowany symulator z pełnym systemem testowania, zarządzaniem scenariuszami i zaawansowanymi statystykami**
+
+## 🚀 Nowe funkcje v2.0
+
+### ✅ Co zostało dodane:
+
+#### 🧪 **System Testowania (Statyczny, bez backendu)**
+- Mini framework testowy wbudowany w aplikację
+- Testy jednostkowe głównych funkcji symulatora
+- Testy integracyjne dla symulacji i mapy
+- Walidacja danych początkowych
+- Interaktywny panel wyników testów z:
+  - Podsumowaniem statystyk (wszystkie/zaliczone/niezaliczone)
+  - Czasem wykonania każdego testu
+  - Wskaźnikiem skuteczności testów
+  - Szczegółowymi raportami błędów
+
+#### 💾 **Zarządzanie Scenariuszami**
+- Zapisywanie bieżących konfiguracji symulacji
+- Wczytywanie zapisanych scenariuszy
+- Porównywanie różnych scenariuszy
+- Eksport/import scenariuszy do plików JSON
+- Przechowywanie w localStorage przeglądarki
+- Historia wszystkich symulacji
+
+#### 📊 **Zaawansowane Statystyki**
+- Prawdopodobieństwo powodzenia obrony
+- Szacowany czas trwania konfliktu
+- Projekcja strat na 30 dni
+- Dynamiczna aktualizacja przy zmianie parametrów
+- Analiza w czasie rzeczywistym
+
+### 🎯 **Jak korzystać z nowych funkcji:**
+
+#### Testy:
+1. Przewiń stronę do sekcji "🧪 Panel Testowy Symulatora"
+2. Kliknij "Uruchom Wszystkie Testy"
+3. Zobacz wyniki w czasie rzeczywistym
+4. Wszystkie testy działają całkowicie w przeglądarce
+
+#### Scenariusze:
+1. Skonfiguruj parametry symulacji
+2. Kliknij "💾 Zapisz Bieżący Scenariusz"
+3. Nadaj nazwę scenariuszowi
+4. Wczytuj, porównuj lub eksportuj zapisane scenariusze
+
+#### Zaawansowane statystyki:
+- Automatycznie aktualizowane przy każdej zmianie parametrów
+- Zobacz prawdopodobieństwo sukcesu, czas wojny i projekcje strat
+
+---
+
+## 📋 Oryginalny opis symulatora
 
 ### **Geografia i granice:**
 - **Polska** w centrum (niebieskie kontury)
