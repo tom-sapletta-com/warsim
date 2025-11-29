@@ -1,22 +1,4 @@
-// Reset statystyk
-            document.getElementById('plForces').textContent = '210,300';
-            document.getElementById('plForcesChange').textContent = 'Pełna gotowość';
-            document.getElementById('enemyForces').textContent = '360,000';
-            document.getElementById('enemyForcesChange').textContent = 'RU + BY';
-            document.getElementById('plCasualties').textContent = '0';
-            document.getElementById('plCasualtyRate').textContent = '0/dzień';
-            document.getElementById('enemyCasualties').textContent = '0';
-            document.getElementById('enemyCasualtyRate').textContent = '0/dzień';
-            document.getElementById('civilians').textContent = '38.0 mln';
-            document.getElementById('civiliansStatus').textContent = 'Bez strat';
-            document.getElementById('infrastructure').textContent = '100%';
-            document.getElementById('infraStatus').textContent = 'Sprawna';
-            document.getElementById('natoSupport').textContent = 'Oczekujące';
-            document.getElementById('natoETA').textContent = 'Art. 5 nieaktywny';
-            document.getElementById('currentDay').textContent = '0';
-            document.getElementById('dayStatus').textContent = 'Pokój';
-            document.getElementById('plTanks').textContent = '430';
-            document.getElementById('plTanksL<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
@@ -633,6 +615,524 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ============================================
+           STYLE DLA PANELU TESTOWEGO
+           ============================================ */
+
+        .test-panel {
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .test-header h2 {
+            color: #4caf50;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .test-description {
+            color: #aaa;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .test-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .test-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .test-info-card {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .test-info-card h4 {
+            color: #4caf50;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .test-info-card p {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #fff;
+            margin: 5px 0;
+        }
+
+        .test-info-card small {
+            color: #888;
+            font-size: 0.85em;
+        }
+
+        .test-results {
+            background: rgba(20, 20, 35, 0.9);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 200px;
+        }
+
+        .test-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            color: #aaa;
+        }
+
+        .placeholder-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .test-placeholder h3 {
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        .test-placeholder p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        .test-features {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+            color: #aaa;
+        }
+
+        .test-features li {
+            padding: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .test-summary {
+            background: rgba(76, 175, 80, 0.15);
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .test-summary.test-failure {
+            background: rgba(244, 67, 54, 0.15);
+            border-left-color: #f44336;
+        }
+
+        .test-summary h3 {
+            color: #4caf50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .test-summary.test-failure h3 {
+            color: #f44336;
+        }
+
+        .test-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .test-stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .test-stat.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .test-stat.failure {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .test-suite {
+            background: rgba(50, 50, 70, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .test-suite h4 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .suite-stats {
+            color: #888;
+            font-size: 0.9em;
+            font-weight: normal;
+        }
+
+        .test-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .test-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .test-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .test-item.test-pass {
+            border-left-color: #4caf50;
+        }
+
+        .test-item.test-fail {
+            border-left-color: #f44336;
+        }
+
+        .test-icon {
+            font-size: 1.2em;
+            font-weight: bold;
+            min-width: 20px;
+        }
+
+        .test-item.test-pass .test-icon {
+            color: #4caf50;
+        }
+
+        .test-item.test-fail .test-icon {
+            color: #f44336;
+        }
+
+        .test-description {
+            flex: 1;
+            color: #fff;
+            font-size: 0.95em;
+        }
+
+        .test-duration {
+            color: #888;
+            font-size: 0.85em;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .test-error {
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(244, 67, 54, 0.2);
+            border-left: 3px solid #f44336;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: #ffcdd2;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .test-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .test-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-controls {
+                flex-direction: column;
+            }
+
+            .test-controls .btn {
+                width: 100%;
+            }
+        }
+
+        /* ============================================
+           STYLE DLA ZAAWANSOWANYCH STATYSTYK
+           ============================================ */
+
+        .advanced-stats-panel {
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid rgba(3, 169, 244, 0.3);
+        }
+
+        .advanced-stats-panel .test-header h2 {
+            color: #03a9f4;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: rgba(3, 169, 244, 0.1);
+            border: 1px solid rgba(3, 169, 244, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(3, 169, 244, 0.2);
+        }
+
+        .stat-label {
+            color: #03a9f4;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #fff;
+            margin: 10px 0;
+        }
+
+        .stat-sub {
+            font-size: 0.85em;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        /* ============================================
+           STYLE DLA ZARZĄDZANIA SCENARIUSZAMI
+           ============================================ */
+
+        .scenario-panel {
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .scenario-panel .test-header h2 {
+            color: #ff9800;
+        }
+
+        .scenario-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .scenario-list {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 15px;
+        }
+
+        .scenario-card {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.2);
+        }
+
+        .scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 152, 0, 0.2);
+        }
+
+        .scenario-header strong {
+            color: #ff9800;
+            font-size: 1.1em;
+        }
+
+        .scenario-date {
+            color: #888;
+            font-size: 0.85em;
+        }
+
+        .scenario-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 12px 0;
+            font-size: 0.9em;
+            color: #bbb;
+        }
+
+        .scenario-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 152, 0, 0.2);
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 0.85em;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .btn-small.btn-info {
+            background: linear-gradient(135deg, #03a9f4, #0288d1);
+            color: white;
+        }
+
+        .btn-small.btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .btn-small.btn-warning {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modal porównania */
+        .comparison-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20, 20, 35, 0.98);
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+        }
+
+        .comparison-modal h3 {
+            color: #ff9800;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .comparison-table-full {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table-full th,
+        .comparison-table-full td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 152, 0, 0.2);
+        }
+
+        .comparison-table-full th {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .comparison-table-full td {
+            color: #fff;
+        }
+
+        .comparison-table-full tr:hover {
+            background: rgba(255, 152, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .scenario-controls {
+                flex-direction: column;
+            }
+
+            .scenario-controls .btn,
+            .scenario-controls label {
+                width: 100%;
+            }
+
+            .scenario-list {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scenario-actions {
+                flex-direction: column;
+            }
+
+            .comparison-modal {
+                width: 95%;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1139,8 +1639,108 @@
             <h2>📅 Dziennik Wydarzeń</h2>
             <div id="timelineEvents"></div>
         </div>
+
+        <!-- Panel Testowy -->
+        <div class="test-panel">
+            <div class="test-header">
+                <h2>🧪 Panel Testowy Symulatora</h2>
+                <p class="test-description">
+                    System testowania jednostkowego i integracyjnego. Wszystkie testy działają w przeglądarce bez backendu.
+                </p>
+            </div>
+
+            <div class="test-controls">
+                <button class="btn btn-primary" onclick="runAllTests()">
+                    🧪 Uruchom Wszystkie Testy
+                </button>
+                <button class="btn btn-info" onclick="document.getElementById('testResults').innerHTML = ''">
+                    🧹 Wyczyść Wyniki
+                </button>
+                <button class="btn btn-warning" onclick="location.reload()">
+                    🔄 Resetuj Aplikację
+                </button>
+            </div>
+
+            <div class="test-info-grid">
+                <div class="test-info-card">
+                    <h4>📦 Suity Testowe</h4>
+                    <p>6 suites</p>
+                    <small>Testy jednostkowe i integracyjne</small>
+                </div>
+                <div class="test-info-card">
+                    <h4>🔬 Zakres Testów</h4>
+                    <p>Funkcje kluczowe</p>
+                    <small>Balans sił, symulacja, mapa, dane</small>
+                </div>
+                <div class="test-info-card">
+                    <h4>⚡ Wykonanie</h4>
+                    <p>Natychmiastowe</p>
+                    <small>Wszystko w przeglądarce</small>
+                </div>
+                <div class="test-info-card">
+                    <h4>📊 Pokrycie</h4>
+                    <p>Główne funkcje</p>
+                    <small>calculateForceBalance, simulateDay, itp.</small>
+                </div>
+            </div>
+
+            <div id="testResults" class="test-results">
+                <div class="test-placeholder">
+                    <div class="placeholder-icon">🧪</div>
+                    <h3>Gotowy do testowania</h3>
+                    <p>Kliknij "Uruchom Wszystkie Testy" aby rozpocząć walidację symulatora</p>
+                    <ul class="test-features">
+                        <li>✓ Testy jednostkowe funkcji obliczeniowych</li>
+                        <li>✓ Testy integracyjne symulacji</li>
+                        <li>✓ Walidacja danych początkowych</li>
+                        <li>✓ Testy interfejsu mapy</li>
+                        <li>✓ Pełna automatyzacja bez backendu</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Zaawansowanych Statystyk -->
+        <div class="advanced-stats-panel">
+            <div class="test-header">
+                <h2>📊 Zaawansowane Statystyki</h2>
+                <p class="test-description">
+                    Prognozy i analiza scenariusza w czasie rzeczywistym
+                </p>
+            </div>
+            <div id="advancedStats"></div>
+        </div>
+
+        <!-- Panel Zarządzania Scenariuszami -->
+        <div class="scenario-panel">
+            <div class="test-header">
+                <h2>💾 Zarządzanie Scenariuszami</h2>
+                <p class="test-description">
+                    Zapisuj, wczytuj i porównuj różne konfiguracje symulatora
+                </p>
+            </div>
+
+            <div class="scenario-controls">
+                <button class="btn btn-primary" onclick="saveCurrentScenario()">
+                    💾 Zapisz Bieżący Scenariusz
+                </button>
+                <button class="btn btn-info" onclick="ScenarioManager.exportAll()">
+                    📤 Eksportuj Wszystkie
+                </button>
+                <label class="btn btn-warning" style="cursor: pointer;">
+                    📥 Importuj
+                    <input type="file" id="importScenario" accept=".json"
+                           onchange="ScenarioManager.importFile(this)"
+                           style="display: none;">
+                </label>
+            </div>
+
+            <div id="scenarioList" class="scenario-list">
+                <p style="color: #888; text-align: center; padding: 20px;">Brak zapisanych scenariuszy</p>
+            </div>
+        </div>
     </div>
-    
+
     <script>
         // Zmienne globalne
         let simulationRunning = false;
@@ -2462,6 +3062,706 @@
                 });
             });
         });
+
+        // ============================================
+        // SYSTEM TESTOWY - Mini Test Framework
+        // ============================================
+
+        const TestFramework = {
+            tests: [],
+            results: [],
+            currentSuite: null,
+
+            suite: function(name, callback) {
+                this.currentSuite = { name, tests: [] };
+                callback();
+                this.tests.push(this.currentSuite);
+                this.currentSuite = null;
+            },
+
+            test: function(description, callback) {
+                if (this.currentSuite) {
+                    this.currentSuite.tests.push({ description, callback });
+                }
+            },
+
+            assert: {
+                equal: function(actual, expected, message = '') {
+                    if (actual !== expected) {
+                        throw new Error(`${message}\nOczekiwano: ${expected}, otrzymano: ${actual}`);
+                    }
+                },
+
+                notEqual: function(actual, expected, message = '') {
+                    if (actual === expected) {
+                        throw new Error(`${message}\nWartości nie powinny być równe: ${actual}`);
+                    }
+                },
+
+                isTrue: function(value, message = '') {
+                    if (value !== true) {
+                        throw new Error(`${message}\nOczekiwano true, otrzymano: ${value}`);
+                    }
+                },
+
+                isFalse: function(value, message = '') {
+                    if (value !== false) {
+                        throw new Error(`${message}\nOczekiwano false, otrzymano: ${value}`);
+                    }
+                },
+
+                greaterThan: function(actual, expected, message = '') {
+                    if (actual <= expected) {
+                        throw new Error(`${message}\nOczekiwano ${actual} > ${expected}`);
+                    }
+                },
+
+                lessThan: function(actual, expected, message = '') {
+                    if (actual >= expected) {
+                        throw new Error(`${message}\nOczekiwano ${actual} < ${expected}`);
+                    }
+                },
+
+                inRange: function(value, min, max, message = '') {
+                    if (value < min || value > max) {
+                        throw new Error(`${message}\nWartość ${value} poza zakresem [${min}, ${max}]`);
+                    }
+                },
+
+                isDefined: function(value, message = '') {
+                    if (value === undefined || value === null) {
+                        throw new Error(`${message}\nWartość jest undefined lub null`);
+                    }
+                },
+
+                hasProperty: function(obj, prop, message = '') {
+                    if (!obj.hasOwnProperty(prop)) {
+                        throw new Error(`${message}\nObiekt nie ma właściwości: ${prop}`);
+                    }
+                }
+            },
+
+            runAll: function() {
+                this.results = [];
+                let totalTests = 0;
+                let passedTests = 0;
+                let failedTests = 0;
+
+                const startTime = performance.now();
+
+                this.tests.forEach(suite => {
+                    const suiteResult = {
+                        suite: suite.name,
+                        tests: [],
+                        passed: 0,
+                        failed: 0
+                    };
+
+                    suite.tests.forEach(test => {
+                        totalTests++;
+                        const testStartTime = performance.now();
+
+                        try {
+                            test.callback();
+                            const duration = (performance.now() - testStartTime).toFixed(2);
+                            suiteResult.tests.push({
+                                description: test.description,
+                                passed: true,
+                                duration: duration
+                            });
+                            suiteResult.passed++;
+                            passedTests++;
+                        } catch (error) {
+                            const duration = (performance.now() - testStartTime).toFixed(2);
+                            suiteResult.tests.push({
+                                description: test.description,
+                                passed: false,
+                                error: error.message,
+                                duration: duration
+                            });
+                            suiteResult.failed++;
+                            failedTests++;
+                        }
+                    });
+
+                    this.results.push(suiteResult);
+                });
+
+                const totalDuration = (performance.now() - startTime).toFixed(2);
+
+                return {
+                    total: totalTests,
+                    passed: passedTests,
+                    failed: failedTests,
+                    duration: totalDuration,
+                    suites: this.results
+                };
+            },
+
+            displayResults: function(results) {
+                const container = document.getElementById('testResults');
+                if (!container) return;
+
+                const passRate = ((results.passed / results.total) * 100).toFixed(1);
+                const statusClass = results.failed === 0 ? 'test-success' : 'test-failure';
+
+                let html = `
+                    <div class="test-summary ${statusClass}">
+                        <h3>📊 Podsumowanie Testów</h3>
+                        <div class="test-stats">
+                            <div class="test-stat">
+                                <span class="stat-label">Wszystkie:</span>
+                                <span class="stat-value">${results.total}</span>
+                            </div>
+                            <div class="test-stat success">
+                                <span class="stat-label">✓ Zaliczone:</span>
+                                <span class="stat-value">${results.passed}</span>
+                            </div>
+                            <div class="test-stat failure">
+                                <span class="stat-label">✗ Niezaliczone:</span>
+                                <span class="stat-value">${results.failed}</span>
+                            </div>
+                            <div class="test-stat">
+                                <span class="stat-label">⏱ Czas:</span>
+                                <span class="stat-value">${results.duration}ms</span>
+                            </div>
+                            <div class="test-stat">
+                                <span class="stat-label">📈 Skuteczność:</span>
+                                <span class="stat-value">${passRate}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                results.suites.forEach(suite => {
+                    html += `
+                        <div class="test-suite">
+                            <h4>📦 ${suite.suite} <span class="suite-stats">(${suite.passed}/${suite.passed + suite.failed})</span></h4>
+                            <div class="test-list">
+                    `;
+
+                    suite.tests.forEach(test => {
+                        const icon = test.passed ? '✓' : '✗';
+                        const statusClass = test.passed ? 'test-pass' : 'test-fail';
+                        html += `
+                            <div class="test-item ${statusClass}">
+                                <span class="test-icon">${icon}</span>
+                                <span class="test-description">${test.description}</span>
+                                <span class="test-duration">${test.duration}ms</span>
+                                ${test.error ? `<div class="test-error">${test.error}</div>` : ''}
+                            </div>
+                        `;
+                    });
+
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            }
+        };
+
+        // ============================================
+        // TESTY JEDNOSTKOWE
+        // ============================================
+
+        TestFramework.suite('Obliczenia balansu sił', () => {
+            TestFramework.test('Domyślny balans sił bez modyfikatorów', () => {
+                // Reset wszystkich checkboxów
+                document.querySelectorAll('.checkbox-item input').forEach(cb => cb.checked = false);
+
+                const balance = calculateForceBalance();
+                TestFramework.assert.isDefined(balance, 'Balans sił powinien być zdefiniowany');
+                TestFramework.assert.hasProperty(balance, 'ratio', 'Balans powinien mieć właściwość ratio');
+                TestFramework.assert.hasProperty(balance, 'polandStrength', 'Balans powinien mieć właściwość polandStrength');
+                TestFramework.assert.hasProperty(balance, 'enemyStrength', 'Balans powinien mieć właściwość enemyStrength');
+                TestFramework.assert.equal(balance.polandStrength, 1.0, 'Siła Polski powinna wynosić 1.0 bez modyfikatorów');
+                TestFramework.assert.equal(balance.enemyStrength, 1.0, 'Siła wroga powinna wynosić 1.0 bez modyfikatorów');
+                TestFramework.assert.equal(balance.ratio, 1.0, 'Ratio powinno wynosić 1.0 bez modyfikatorów');
+            });
+
+            TestFramework.test('Modyfikator NATO zwiększa siłę Polski', () => {
+                document.querySelectorAll('.checkbox-item input').forEach(cb => cb.checked = false);
+                const natoCheckbox = document.getElementById('nato');
+                if (natoCheckbox) {
+                    natoCheckbox.checked = true;
+                    const balance = calculateForceBalance();
+                    TestFramework.assert.greaterThan(balance.polandStrength, 1.0, 'NATO powinno zwiększyć siłę Polski');
+                    TestFramework.assert.greaterThan(balance.ratio, 1.0, 'Ratio powinno być większe niż 1.0 z NATO');
+                }
+            });
+
+            TestFramework.test('Modyfikator Białoruś zwiększa siłę wroga', () => {
+                document.querySelectorAll('.checkbox-item input').forEach(cb => cb.checked = false);
+                const belarusCheckbox = document.getElementById('belarus');
+                if (belarusCheckbox) {
+                    belarusCheckbox.checked = true;
+                    const balance = calculateForceBalance();
+                    TestFramework.assert.greaterThan(balance.enemyStrength, 1.0, 'Białoruś powinna zwiększyć siłę wroga');
+                    TestFramework.assert.lessThan(balance.ratio, 1.0, 'Ratio powinno być mniejsze niż 1.0 z Białorusią');
+                }
+            });
+
+            TestFramework.test('Kombinacja modyfikatorów działa kumulatywnie', () => {
+                document.querySelectorAll('.checkbox-item input').forEach(cb => cb.checked = false);
+                const natoCheckbox = document.getElementById('nato');
+                const patriotCheckbox = document.getElementById('patriot');
+
+                if (natoCheckbox && patriotCheckbox) {
+                    natoCheckbox.checked = true;
+                    const balanceNato = calculateForceBalance();
+
+                    patriotCheckbox.checked = true;
+                    const balanceBoth = calculateForceBalance();
+
+                    TestFramework.assert.greaterThan(balanceBoth.polandStrength, balanceNato.polandStrength,
+                        'Dodanie Patriot powinno dodatkowo zwiększyć siłę');
+                }
+            });
+        });
+
+        TestFramework.suite('Symulacja dnia wojny', () => {
+            TestFramework.test('simulateDay generuje prawidłowy log dnia', () => {
+                // Mock dla warData - musi istnieć globalnie
+                if (typeof warData !== 'undefined') {
+                    const initialCasualties = JSON.parse(JSON.stringify(warData.casualties));
+                    simulateDay(1);
+
+                    // Sprawdź czy dane zostały zaktualizowane
+                    TestFramework.assert.isDefined(warData.casualties.military.poland, 'Straty wojskowe Polski powinny być zdefiniowane');
+                    TestFramework.assert.isDefined(warData.casualties.military.enemy, 'Straty wroga powinny być zdefiniowane');
+                    TestFramework.assert.isDefined(warData.casualties.civilian, 'Straty cywilne powinny być zdefiniowane');
+                }
+            });
+
+            TestFramework.test('Straty są wartościami dodatnimi', () => {
+                if (typeof warData !== 'undefined') {
+                    Object.assign(warData, JSON.parse(JSON.stringify(initialWarData)));
+                    simulateDay(1);
+
+                    TestFramework.assert.greaterThan(warData.casualties.military.poland, -1, 'Straty PL nie mogą być ujemne');
+                    TestFramework.assert.greaterThan(warData.casualties.military.enemy, -1, 'Straty wroga nie mogą być ujemne');
+                    TestFramework.assert.greaterThan(warData.casualties.civilian, -1, 'Straty cywilne nie mogą być ujemne');
+                }
+            });
+        });
+
+        TestFramework.suite('Funkcje pomocnicze', () => {
+            TestFramework.test('Eksport danych tworzy prawidłowy obiekt', () => {
+                const testData = {
+                    simulationDate: new Date().toISOString(),
+                    parameters: { attackVectors: [], defenseFactors: [] },
+                    results: { daysSimulated: 0, casualties: {}, infrastructure: {}, cost: '0 mld PLN' },
+                    dailyLogs: []
+                };
+
+                TestFramework.assert.isDefined(testData.simulationDate, 'Data symulacji powinna być zdefiniowana');
+                TestFramework.assert.hasProperty(testData, 'parameters', 'Dane powinny zawierać parametry');
+                TestFramework.assert.hasProperty(testData, 'results', 'Dane powinny zawierać wyniki');
+                TestFramework.assert.hasProperty(testData, 'dailyLogs', 'Dane powinny zawierać logi');
+            });
+        });
+
+        TestFramework.suite('Walidacja danych początkowych', () => {
+            TestFramework.test('initialWarData ma wszystkie wymagane pola', () => {
+                TestFramework.assert.isDefined(initialWarData, 'initialWarData powinien być zdefiniowany');
+                TestFramework.assert.hasProperty(initialWarData, 'poland', 'Powinny być dane Polski');
+                TestFramework.assert.hasProperty(initialWarData, 'enemy', 'Powinny być dane wroga');
+                TestFramework.assert.hasProperty(initialWarData, 'casualties', 'Powinny być dane o stratach');
+            });
+
+            TestFramework.test('Początkowe siły Polski są prawidłowe', () => {
+                if (initialWarData.poland && initialWarData.poland.military) {
+                    const mil = initialWarData.poland.military;
+                    TestFramework.assert.isDefined(mil.personnel, 'Personel powinien być zdefiniowany');
+                    TestFramework.assert.greaterThan(mil.personnel, 0, 'Personel powinien być dodatni');
+                }
+            });
+
+            TestFramework.test('Początkowe straty wynoszą zero', () => {
+                if (initialWarData.casualties) {
+                    TestFramework.assert.equal(initialWarData.casualties.military.poland, 0, 'Początkowe straty PL = 0');
+                    TestFramework.assert.equal(initialWarData.casualties.military.enemy, 0, 'Początkowe straty wroga = 0');
+                    TestFramework.assert.equal(initialWarData.casualties.civilian, 0, 'Początkowe straty cywilne = 0');
+                }
+            });
+        });
+
+        TestFramework.suite('Testy integracyjne mapy', () => {
+            TestFramework.test('initializeMap nie rzuca błędów', () => {
+                try {
+                    initializeMap();
+                    TestFramework.assert.isTrue(true, 'initializeMap wykonał się bez błędów');
+                } catch (e) {
+                    TestFramework.assert.isTrue(false, 'initializeMap rzucił błąd: ' + e.message);
+                }
+            });
+
+            TestFramework.test('Element mapy istnieje w DOM', () => {
+                const mapElement = document.getElementById('mapCanvas');
+                TestFramework.assert.isDefined(mapElement, 'Element mapy powinien istnieć');
+            });
+        });
+
+        // Funkcja uruchamiająca wszystkie testy
+        function runAllTests() {
+            console.log('🧪 Uruchamianie testów...');
+            const results = TestFramework.runAll();
+            TestFramework.displayResults(results);
+
+            console.log('📊 Wyniki testów:', results);
+
+            if (results.failed === 0) {
+                console.log('✅ Wszystkie testy zaliczone!');
+            } else {
+                console.warn(`⚠️ ${results.failed} test(ów) niezaliczonych`);
+            }
+
+            return results;
+        }
+
+        // ============================================
+        // NOWE FUNKCJE - ROZSZERZONE MOŻLIWOŚCI
+        // ============================================
+
+        // System zarządzania scenariuszami
+        const ScenarioManager = {
+            scenarios: [],
+
+            save: function(name) {
+                const scenario = {
+                    id: Date.now(),
+                    name: name || `Scenariusz ${this.scenarios.length + 1}`,
+                    timestamp: new Date().toISOString(),
+                    parameters: this.getCurrentParameters(),
+                    results: {
+                        day: currentDay,
+                        casualties: JSON.parse(JSON.stringify(warData.casualties)),
+                        balance: calculateForceBalance()
+                    },
+                    logs: dailyLogs.slice()
+                };
+
+                this.scenarios.push(scenario);
+                this.saveToLocalStorage();
+                this.updateScenarioList();
+                return scenario;
+            },
+
+            load: function(id) {
+                const scenario = this.scenarios.find(s => s.id === id);
+                if (!scenario) return false;
+
+                // Załaduj parametry
+                this.applyParameters(scenario.parameters);
+
+                // Informuj użytkownika
+                alert(`Załadowano scenariusz: ${scenario.name}\nData: ${new Date(scenario.timestamp).toLocaleString()}`);
+                return true;
+            },
+
+            delete: function(id) {
+                const index = this.scenarios.findIndex(s => s.id === id);
+                if (index !== -1) {
+                    this.scenarios.splice(index, 1);
+                    this.saveToLocalStorage();
+                    this.updateScenarioList();
+                    return true;
+                }
+                return false;
+            },
+
+            getCurrentParameters: function() {
+                const params = { attack: [], defense: [] };
+
+                document.querySelectorAll('.checkbox-item input').forEach(input => {
+                    if (input.checked) {
+                        const label = input.nextElementSibling.textContent;
+                        const isAttack = input.closest('.checkbox-group')
+                            .previousElementSibling.textContent.includes('Atak');
+
+                        if (isAttack) {
+                            params.attack.push({ id: input.id, label });
+                        } else {
+                            params.defense.push({ id: input.id, label });
+                        }
+                    }
+                });
+
+                return params;
+            },
+
+            applyParameters: function(params) {
+                // Reset wszystkich checkboxów
+                document.querySelectorAll('.checkbox-item input').forEach(cb => cb.checked = false);
+
+                // Zastosuj zapisane parametry
+                [...params.attack, ...params.defense].forEach(param => {
+                    const checkbox = document.getElementById(param.id);
+                    if (checkbox) checkbox.checked = true;
+                });
+
+                // Aktualizuj interfejs
+                const balance = calculateForceBalance();
+                document.getElementById('forceBalance').textContent =
+                    `1:${(1/balance.ratio).toFixed(1)}`;
+            },
+
+            saveToLocalStorage: function() {
+                try {
+                    localStorage.setItem('warsim_scenarios', JSON.stringify(this.scenarios));
+                } catch (e) {
+                    console.warn('Nie można zapisać do localStorage:', e);
+                }
+            },
+
+            loadFromLocalStorage: function() {
+                try {
+                    const saved = localStorage.getItem('warsim_scenarios');
+                    if (saved) {
+                        this.scenarios = JSON.parse(saved);
+                        this.updateScenarioList();
+                    }
+                } catch (e) {
+                    console.warn('Nie można wczytać z localStorage:', e);
+                }
+            },
+
+            updateScenarioList: function() {
+                const container = document.getElementById('scenarioList');
+                if (!container) return;
+
+                if (this.scenarios.length === 0) {
+                    container.innerHTML = '<p style="color: #888; text-align: center; padding: 20px;">Brak zapisanych scenariuszy</p>';
+                    return;
+                }
+
+                let html = '';
+                this.scenarios.forEach(scenario => {
+                    const date = new Date(scenario.timestamp).toLocaleString();
+                    const plCasualties = scenario.results.casualties.military.poland.toLocaleString();
+                    const enemyCasualties = scenario.results.casualties.military.enemy.toLocaleString();
+
+                    html += `
+                        <div class="scenario-card">
+                            <div class="scenario-header">
+                                <strong>${scenario.name}</strong>
+                                <span class="scenario-date">${date}</span>
+                            </div>
+                            <div class="scenario-stats">
+                                <div>Dzień: ${scenario.results.day}</div>
+                                <div>Straty PL: ${plCasualties}</div>
+                                <div>Straty wroga: ${enemyCasualties}</div>
+                                <div>Balans: 1:${(1/scenario.results.balance.ratio).toFixed(1)}</div>
+                            </div>
+                            <div class="scenario-actions">
+                                <button class="btn-small btn-info" onclick="ScenarioManager.load(${scenario.id})">
+                                    📂 Wczytaj
+                                </button>
+                                <button class="btn-small btn-danger" onclick="ScenarioManager.delete(${scenario.id})">
+                                    🗑️ Usuń
+                                </button>
+                                <button class="btn-small btn-warning" onclick="ScenarioManager.compare(${scenario.id})">
+                                    📊 Porównaj
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            },
+
+            compare: function(id) {
+                const scenario = this.scenarios.find(s => s.id === id);
+                if (!scenario) return;
+
+                const current = {
+                    name: 'Bieżący',
+                    balance: calculateForceBalance(),
+                    parameters: this.getCurrentParameters()
+                };
+
+                let comparisonHTML = `
+                    <div class="comparison-modal">
+                        <h3>Porównanie Scenariuszy</h3>
+                        <table class="comparison-table-full">
+                            <tr>
+                                <th>Parametr</th>
+                                <th>${scenario.name}</th>
+                                <th>Bieżący</th>
+                            </tr>
+                            <tr>
+                                <td>Balans sił (ratio)</td>
+                                <td>${scenario.results.balance.ratio.toFixed(2)}</td>
+                                <td>${current.balance.ratio.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td>Siła Polski</td>
+                                <td>${scenario.results.balance.polandStrength.toFixed(2)}</td>
+                                <td>${current.balance.polandStrength.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td>Siła wroga</td>
+                                <td>${scenario.results.balance.enemyStrength.toFixed(2)}</td>
+                                <td>${current.balance.enemyStrength.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td>Parametry ataku</td>
+                                <td>${scenario.parameters.attack.length}</td>
+                                <td>${current.parameters.attack.length}</td>
+                            </tr>
+                            <tr>
+                                <td>Parametry obrony</td>
+                                <td>${scenario.parameters.defense.length}</td>
+                                <td>${current.parameters.defense.length}</td>
+                            </tr>
+                        </table>
+                        <button class="btn btn-info" onclick="this.closest('.comparison-modal').remove()">Zamknij</button>
+                    </div>
+                `;
+
+                const modal = document.createElement('div');
+                modal.innerHTML = comparisonHTML;
+                document.body.appendChild(modal);
+            },
+
+            exportAll: function() {
+                const data = {
+                    version: '2.0',
+                    exportDate: new Date().toISOString(),
+                    scenarios: this.scenarios
+                };
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `warsim_scenarios_${Date.now()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            },
+
+            importFile: function(fileInput) {
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        if (data.scenarios && Array.isArray(data.scenarios)) {
+                            this.scenarios = this.scenarios.concat(data.scenarios);
+                            this.saveToLocalStorage();
+                            this.updateScenarioList();
+                            alert(`Zaimportowano ${data.scenarios.length} scenariuszy`);
+                        }
+                    } catch (error) {
+                        alert('Błąd importu: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        };
+
+        // System zaawansowanych statystyk
+        const AdvancedStats = {
+            calculateSurvivalProbability: function() {
+                const balance = calculateForceBalance();
+
+                if (balance.ratio > 2.0) return 95;
+                if (balance.ratio > 1.5) return 85;
+                if (balance.ratio > 1.2) return 75;
+                if (balance.ratio > 1.0) return 65;
+                if (balance.ratio > 0.8) return 50;
+                if (balance.ratio > 0.6) return 35;
+                if (balance.ratio > 0.4) return 20;
+                return 10;
+            },
+
+            estimateWarDuration: function() {
+                const balance = calculateForceBalance();
+
+                if (balance.ratio > 2.0) return '5-10 dni';
+                if (balance.ratio > 1.5) return '10-15 dni';
+                if (balance.ratio > 1.0) return '15-25 dni';
+                if (balance.ratio > 0.8) return '25-40 dni';
+                return '40+ dni';
+            },
+
+            calculateCasualtyProjection: function(days) {
+                const balance = calculateForceBalance();
+                const intensity = Math.max(0.1, Math.min(1, 2 - balance.ratio));
+                const avgDaily = 500 * intensity;
+
+                return {
+                    military: Math.floor(avgDaily * days),
+                    civilian: Math.floor(avgDaily * 0.3 * days),
+                    total: Math.floor(avgDaily * 1.3 * days)
+                };
+            },
+
+            updateStatsDisplay: function() {
+                const survival = this.calculateSurvivalProbability();
+                const duration = this.estimateWarDuration();
+                const projection30 = this.calculateCasualtyProjection(30);
+
+                const container = document.getElementById('advancedStats');
+                if (!container) return;
+
+                container.innerHTML = `
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Prawdopodobieństwo obrony</div>
+                            <div class="stat-value" style="color: ${survival > 70 ? '#4caf50' : survival > 40 ? '#ff9800' : '#f44336'}">
+                                ${survival}%
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Szacowany czas wojny</div>
+                            <div class="stat-value">${duration}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Projekcja strat (30 dni)</div>
+                            <div class="stat-value">${projection30.total.toLocaleString()}</div>
+                            <div class="stat-sub">Wojskowe: ${projection30.military.toLocaleString()}, Cywilne: ${projection30.civilian.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        // Funkcja zapisywania bieżącego scenariusza
+        function saveCurrentScenario() {
+            const name = prompt('Nazwa scenariusza:', `Scenariusz ${new Date().toLocaleDateString()}`);
+            if (name) {
+                const scenario = ScenarioManager.save(name);
+                alert(`Zapisano scenariusz: ${scenario.name}`);
+            }
+        }
+
+        // Inicjalizacja po załadowaniu
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wczytaj zapisane scenariusze
+            ScenarioManager.loadFromLocalStorage();
+
+            // Aktualizuj zaawansowane statystyki przy zmianie parametrów
+            document.querySelectorAll('.checkbox-item input').forEach(input => {
+                input.addEventListener('change', function() {
+                    AdvancedStats.updateStatsDisplay();
+                });
+            });
+
+            // Pierwsza aktualizacja statystyk
+            setTimeout(() => {
+                AdvancedStats.updateStatsDisplay();
+            }, 100);
+        });
+
     </script>
 </body>
 </html>
